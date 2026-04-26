@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>X5 Tech | Карьера</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --x5-black: #1A1A1A;
+            --x5-dark-gray: #2A2A2A;
+            --x5-gray: #3D3D3D;
+            --x5-red: #E31E24;
+            --x5-white: #FFFFFF;
+            --x5-text: #333333;
+            --x5-green: #2E7D32;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, sans-serif;
+            background: var(--x5-black);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--x5-white);
+            border-radius: 0;
+            overflow-y: auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            flex: 1;
+            padding: 24px 20px 32px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--x5-black);
+            margin-bottom: 4px;
+        }
+
+        .x5-badge {
+            display: inline-block;
+            background: var(--x5-red);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--x5-black);
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: var(--x5-red);
+            color: white;
+        }
+
+        .btn-primary:active {
+            background: #C41A1F;
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--x5-red);
+            color: var(--x5-red);
+        }
+
+        .btn-outline:active {
+            background: rgba(227,30,36,0.05);
+            transform: scale(0.97);
+        }
+
+        .btn-success {
+            background: var(--x5-green);
+            color: white;
+        }
+
+        .card {
+            background: var(--x5-white);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #EEEEEE;
+        }
+
+        /* Стили для чекбоксов - клик ТОЛЬКО на квадратик */
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--x5-text);
+            font-size: 16px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: var(--x5-white);
+            border: 1.5px solid #DDDDDD;
+            border-radius: 14px;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-item.selected {
+            border-color: var(--x5-red);
+            background: #FFF5F5;
+        }
+
+        /* Квадратик чекбокса - увеличенный для удобного нажатия пальцем */
+        .checkbox-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--x5-red);
+            flex-shrink: 0;
+        }
+
+        .checkbox-item span {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--x5-text);
+            flex: 1;
+        }
+
+        /* Текст рядом с чекбоксом не кликабельный */
+        .checkbox-item span {
+            cursor: default;
+            user-select: none;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #DDDDDD;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 12px;
+            background: var(--x5-white);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--x5-red);
+        }
+
+        .game-dialog {
+            background: #F8F8F8;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 16px 0;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 18px;
+            max-width: 85%;
+            font-size: 14px;
+        }
+
+        .message.bot {
+            background: #F0F0F0;
+            color: var(--x5-black);
+        }
+
+        .message.user {
+            background: var(--x5-red);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .game-input {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .game-input input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .game-input button {
+            width: auto;
+            padding: 0 20px;
+            margin-bottom: 0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            color: var(--x5-red);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+        }
+
+        .info-box {
+            background: #F8F8F8;
+            border-left: 4px solid var(--x5-red);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .success-box {
+            background: #E8F5E9;
+            border-left: 4px solid var(--x5-green);
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            height: 1px;
+            background: #EEEEEE;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: #AAAAAA;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .stat-card {
+            background: #F5F5F5;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--x5-red);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--x5-text);
+            margin-bottom: 6px;
+        }
+
+        /* Модальное окно со ссылкой на бота */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 320px;
+            width: 85%;
+            padding: 28px 24px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--x5-black);
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: var(--x5-gray);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .telegram-link {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--x5-gray);
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <!-- ЭКРАН 1: ВЫБОР РОЛИ -->
+    <div class="screen active" id="screen-role">
+        <div style="margin-bottom: 20px;">
+            <span class="x5-badge">X5 Tech</span>
+            <h1>Карьера в X5</h1>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">55%</div><div class="stat-label">проходят обучение</div></div>
+                <div class="stat-card"><div class="stat-number">85%</div><div class="stat-label">удалённая работа</div></div>
+            </div>
+        </div>
+        <div class="info-box">🚀 X5 Tech — IT-компания и цифровой партнёр X5 Group.</div>
+        <button class="btn btn-primary" onclick="selectRole('intern')">📱 Хочу на стажировку / вакансию</button>
+        <button class="btn btn-outline" onclick="selectRole('hr')">👥 Хочу нанять сотрудника (HR/Админ)</button>
+        <div class="footer-note">Присоединяйся к команде X5 Tech</div>
+    </div>
+
+    <!-- ЭКРАН 2: АВТОРИЗАЦИЯ HR/АДМИНА -->
+    <div class="screen" id="screen-hr-login">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Вход для HR / Админа</h2>
+        <select id="adminRoleSelect">
+            <option value="hr">HR-менеджер</option>
+            <option value="admin">Администратор</option>
+        </select>
+        <input type="password" id="adminPassword" placeholder="Код доступа">
+        <button class="btn btn-primary" onclick="adminLogin()">Войти</button>
+        <div class="info-box" style="margin-top:16px;">🔑 Код доступа: <strong>1</strong></div>
+    </div>
+
+    <!-- ЭКРАН ДЛЯ СОИСКАТЕЛЯ: ВЫБОР ВАКАНСИИ -->
+    <div class="screen" id="screen-vacancy">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Выберите трек</h2>
+        <div id="vacancyList"></div>
+    </div>
+
+    <!-- АНКЕТА МАССОВЫЕ ВАКАНСИИ -->
+    <div class="screen" id="screen-questionnaire-mass">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Анкета соискателя</h2>
+        <div class="form-group"><label class="form-label">📝 ФИО</label><input type="text" id="userName" placeholder="Иванов Иван"></div>
+        <div class="form-group"><label class="form-label">📧 Email</label><input type="email" id="userEmail" placeholder="ivan@example.com"></div>
+        <div class="form-group"><label class="form-label">📞 Телефон</label><input type="tel" id="userPhone" placeholder="+7 (999) 123-45-67"></div>
+
+        <div class="question">
+            <p>🇷🇺 1) Гражданство РФ?</p>
+            <div class="checkbox-item" id="citizenMassContainer">
+                <input type="checkbox" id="citizenMass" onchange="updateCheckboxStyle('citizenMass', 'citizenMassContainer')">
+                <span>Да, гражданство РФ</span>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>🎓 2) Среднее образование?</p>
+            <div class="checkbox-item" id="schoolEduMassContainer">
+                <input type="checkbox" id="schoolEduMass" onchange="updateCheckboxStyle('schoolEduMass', 'schoolEduMassContainer')">
+                <span>Да, есть среднее образование</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitMassQuestionnaire()">Отправить → Чат-бот</button>
+    </div>
+
+    <!-- АНКЕТА IT -->
+    <div class="screen" id="screen-questionnaire-tech">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Анкета IT-специалиста</h2>
+        <div class="info-box">⚡ 80% команды разработки — мидлы и сеньоры</div>
+        <div class="form-group"><label class="form-label">📝 ФИО</label><input type="text" id="techUserName" placeholder="Иванов Иван"></div>
+        <div class="form-group"><label class="form-label">📧 Email</label><input type="email" id="techUserEmail" placeholder="ivan@example.com"></div>
+        <div class="form-group"><label class="form-label">📞 Телефон</label><input type="tel" id="techUserPhone" placeholder="+7 (999) 123-45-67"></div>
+
+        <div class="question">
+            <p>🇷🇺 1) Гражданство РФ?</p>
+            <div class="checkbox-item" id="citizenTechContainer">
+                <input type="checkbox" id="citizenTech" onchange="updateCheckboxStyle('citizenTech', 'citizenTechContainer')">
+                <span>Да, гражданство РФ</span>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>💻 2) Техническое образование?</p>
+            <div class="checkbox-item" id="techEduContainer">
+                <input type="checkbox" id="techEduCheck" onchange="updateCheckboxStyle('techEduCheck', 'techEduContainer')">
+                <span>Да, имею/получаю техническое</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitTechQuestionnaire()">Отправить → Чат-бот</button>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО СО ССЫЛКОЙ НА ТЕЛЕГРАМ-БОТ -->
+    <div id="telegramModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon">🤖</div>
+            <div class="modal-title">Переходите в бота!</div>
+            <div class="modal-text">Ваши данные сохранены. Нажмите на кнопку ниже, чтобы продолжить общение с нашим ботом.</div>
+            <a href="http://t.me/x5_work_helper_bot" class="telegram-link" target="_blank">📱 Перейти в Telegram-бот</a>
+            <button class="modal-close" onclick="closeTelegramModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- ЧАТ-БОТ (оставлен для обратной совместимости) -->
+    <div class="screen" id="screen-chatbot">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>🤖 Чат-бот X5</h2>
+        <div class="info-box">Выберите цифру, чтобы пройти мини-игру с ИИ-ботом</div>
+        <div id="dynamicNumbers" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;"></div>
+        <div id="gameArea"></div>
+        <div class="footer-note">Проверка навыков — шаг к офферу</div>
+    </div>
+
+    <!-- ПАНЕЛЬ HR/АДМИНА -->
+    <div class="screen" id="screen-hr-dashboard">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>📋 Панель управления</h2>
+        <div id="hrPanelContent"></div>
+    </div>
+</div>
+
+<script>
+    let currentRole = null;
+    let currentGameSkill = null;
+    let adminMode = null;
+    let selectedCandidates = [];
+
+    let availableSkills = [
+        { id: 1, name: "Языки программирования", gameType: "language" },
+        { id: 2, name: "Курсы / Хакатоны", gameType: "courses" },
+        { id: 3, name: "Стажировки / Проекты", gameType: "projects" }
+    ];
+
+    // ============ ФУНКЦИЯ ДЛЯ СТИЛИЗАЦИИ ЧЕКБОКСОВ (только при клике на квадратик) ============
+    function updateCheckboxStyle(checkboxId, containerId) {
+        const checkbox = document.getElementById(checkboxId);
+        const container = document.getElementById(containerId);
+
+        if (checkbox.checked) {
+            container.classList.add('selected');
+        } else {
+            container.classList.remove('selected');
+        }
+    }
+
+    // Инициализация стилей чекбоксов при загрузке
+    function initCheckboxes() {
+        const checkboxes = [
+            { checkbox: 'citizenMass', container: 'citizenMassContainer' },
+            { checkbox: 'schoolEduMass', container: 'schoolEduMassContainer' },
+            { checkbox: 'citizenTech', container: 'citizenTechContainer' },
+            { checkbox: 'techEduCheck', container: 'techEduContainer' }
+        ];
+
+        checkboxes.forEach(item => {
+            const cb = document.getElementById(item.checkbox);
+            if (cb) {
+                updateCheckboxStyle(item.checkbox, item.container);
+            }
+        });
+    }
+
+    // ============ ОСТАЛЬНЫЕ ФУНКЦИИ ============
+
+    function loadFromStorage() {
+        const saved = localStorage.getItem('x5_candidates');
+        if (saved) { try { selectedCandidates = JSON.parse(saved); } catch(e) {} }
+    }
+
+    function saveToStorage() {
+        localStorage.setItem('x5_candidates', JSON.stringify(selectedCandidates));
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function goBack() {
+        if (currentRole === 'intern') {
+            if (document.getElementById('screen-vacancy').classList.contains('active')) {
+                showScreen('screen-role'); currentRole = null;
+            } else if (document.getElementById('screen-questionnaire-mass').classList.contains('active') ||
+                       document.getElementById('screen-questionnaire-tech').classList.contains('active')) {
+                showScreen('screen-vacancy');
+            } else if (document.getElementById('screen-chatbot').classList.contains('active')) {
+                showScreen('screen-vacancy'); resetGame();
+            } else {
+                showScreen('screen-role'); currentRole = null;
+            }
+        } else if (currentRole === 'hr') {
+            if (document.getElementById('screen-hr-dashboard').classList.contains('active')) {
+                showScreen('screen-hr-login');
+            } else { showScreen('screen-role'); currentRole = null; }
+        } else { showScreen('screen-role'); currentRole = null; }
+    }
+
+    function selectRole(role) {
+        currentRole = role;
+        if (role === 'intern') { renderVacancies(); showScreen('screen-vacancy'); }
+        else if (role === 'hr') { showScreen('screen-hr-login'); }
+    }
+
+    function renderVacancies() {
+        document.getElementById('vacancyList').innerHTML = `
+            <div class="card" onclick="selectVacancy('mass')"><strong>🛍️ Массовые вакансии</strong><br><small>Магазины, склады</small></div>
+            <div class="card" onclick="selectVacancy('tech')"><strong>💻 IT-стажировка</strong><br><small>X5 Tech — разработка</small></div>
+        `;
+    }
+
+    function selectVacancy(type) {
+        if (type === 'mass') showScreen('screen-questionnaire-mass');
+        else if (type === 'tech') showScreen('screen-questionnaire-tech');
+    }
+
+    // ПОКАЗ МОДАЛЬНОГО ОКНА С ТЕЛЕГРАМ-БОТОМ
+    function showTelegramModal() {
+        const modal = document.getElementById('telegramModal');
+        modal.classList.add('active');
+    }
+
+    function closeTelegramModal() {
+        const modal = document.getElementById('telegramModal');
+        modal.classList.remove('active');
+        showScreen('screen-role');
+        currentRole = null;
+    }
+
+    function submitMassQuestionnaire() {
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const citizen = document.getElementById('citizenMass').checked;
+        const education = document.getElementById('schoolEduMass').checked;
+
+        if (!name || !email) { alert("❌ Укажите имя и email!"); return; }
+        if (!phone) { alert("❌ Укажите номер телефона!"); return; }
+
+        const candidateInfo = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            role: "Массовая вакансия",
+            citizen: citizen ? "Да" : "Нет",
+            education: education ? "Есть среднее" : "Нет среднего",
+            timestamp: new Date().toLocaleString(),
+            gamesPlayed: []
+        };
+
+        selectedCandidates.push(candidateInfo);
+        saveToStorage();
+
+        sessionStorage.setItem('currentCandidate', JSON.stringify(candidateInfo));
+
+        showTelegramModal();
+    }
+
+    function submitTechQuestionnaire() {
+        const name = document.getElementById('techUserName').value.trim();
+        const email = document.getElementById('techUserEmail').value.trim();
+        const phone = document.getElementById('techUserPhone').value.trim();
+        const citizen = document.getElementById('citizenTech').checked;
+        const techEdu = document.getElementById('techEduCheck').checked;
+
+        if (!name || !email) { alert("❌ Укажите имя и email!"); return; }
+        if (!phone) { alert("❌ Укажите номер телефона!"); return; }
+
+        const candidateInfo = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            role: "IT-стажировка X5 Tech",
+            citizen: citizen ? "Да" : "Нет",
+            education: techEdu ? "Техническое" : "Нет технического",
+            timestamp: new Date().toLocaleString(),
+            gamesPlayed: []
+        };
+
+        selectedCandidates.push(candidateInfo);
+        saveToStorage();
+
+        sessionStorage.setItem('currentCandidate', JSON.stringify(candidateInfo));
+
+        showTelegramModal();
+    }
+
+    function initChatbot() { renderDynamicNumbers(); resetGame(); }
+
+    function renderDynamicNumbers() {
+        const container = document.getElementById('dynamicNumbers');
+        container.innerHTML = '';
+        availableSkills.forEach(skill => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-outline';
+            btn.style.width = 'auto';
+            btn.style.padding = '12px 18px';
+            btn.innerText = `🔢 ${skill.id}. ${skill.name}`;
+            btn.onclick = () => startGame(skill);
+            container.appendChild(btn);
+        });
+    }
+
+    function startGame(skill) {
+        currentGameSkill = skill;
+        const gameArea = document.getElementById('gameArea');
+        if (skill.gameType === 'language') {
+            gameArea.innerHTML = `
+                <div class="game-dialog" id="gameDialog">
+                    <div class="message bot">🗡️ Стражник X5: "Напиши функцию на Python для факториала числа"</div>
+                    <div class="message bot">⚔️ Введи свой код:</div>
+                </div>
+                <div class="game-input"><input type="text" id="gameAnswerInput" placeholder="Ваш ответ..."><button class="btn btn-primary" onclick="submitGameAnswer()">Ответить</button></div>
+            `;
+        } else {
+            gameArea.innerHTML = `
+                <div class="game-dialog" id="gameDialog">
+                    <div class="message bot">🤖 ИИ-бот: Расскажи о своём опыте в <strong>${skill.name}</strong></div>
+                </div>
+                <textarea id="gameAnswerInput" rows="3" placeholder="Ваш опыт..."></textarea>
+                <button class="btn btn-primary" onclick="submitGameAnswer()">Отправить</button>
+            `;
+        }
+    }
+
+    function submitGameAnswer() {
+        const answer = document.getElementById('gameAnswerInput')?.value.trim();
+        if (!answer) { alert("Напишите ответ!"); return; }
+        const gameDialog = document.getElementById('gameDialog');
+        if (gameDialog) {
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message user';
+            userMsgDiv.innerText = answer;
+            gameDialog.appendChild(userMsgDiv);
+        }
+        let currentCandidate = JSON.parse(sessionStorage.getItem('currentCandidate') || '{}');
+        if (currentCandidate && currentCandidate.name) {
+            if (!currentCandidate.gamesPlayed) currentCandidate.gamesPlayed = [];
+            currentCandidate.gamesPlayed.push({ skill: currentGameSkill.name, answer: answer.substring(0, 100), timestamp: new Date().toLocaleString() });
+            sessionStorage.setItem('currentCandidate', JSON.stringify(currentCandidate));
+            const index = selectedCandidates.findIndex(c => c.id === currentCandidate.id);
+            if (index !== -1) { selectedCandidates[index].gamesPlayed = currentCandidate.gamesPlayed; saveToStorage(); }
+        }
+        setTimeout(() => {
+            const successMsg = document.createElement('div');
+            successMsg.className = 'message bot';
+            successMsg.innerText = '✅ Отлично! Навык подтверждён!';
+            if (gameDialog) gameDialog.appendChild(successMsg);
+            alert(`🎉 Вы прошли проверку: "${currentGameSkill.name}"`);
+            document.getElementById('gameAnswerInput').value = '';
+            setTimeout(() => { document.getElementById('gameArea').innerHTML = '<div class="info-box">🤖 Нажмите на цифру для следующего испытания</div>'; }, 1500);
+        }, 500);
+    }
+
+    function resetGame() {
+        const gameArea = document.getElementById('gameArea');
+        if (gameArea) gameArea.innerHTML = '<div class="info-box">🤖 Нажмите на цифру выше</div>';
+        currentGameSkill = null;
+    }
+
+    function adminLogin() {
+        const pwd = document.getElementById('adminPassword').value;
+        if (pwd === "1") {
+            adminMode = document.getElementById('adminRoleSelect').value;
+            renderHRDashboard();
+            showScreen('screen-hr-dashboard');
+        } else { alert("❌ Неверный код. Код: 1"); }
+    }
+
+    function renderHRDashboard() {
+        const container = document.getElementById('hrPanelContent');
+        loadFromStorage();
+        if (adminMode === 'hr') {
+            container.innerHTML = `<h3>👥 Кандидаты</h3>
+                ${selectedCandidates.length === 0 ? '<div class="card">Нет кандидатов</div>' :
+                selectedCandidates.map((cand, idx) => `<div class="card">
+                    <strong>${idx+1}. ${cand.name}</strong><br>
+                    📧 ${cand.email}<br>
+                    📞 ${cand.phone || 'Не указан'}<br>
+                    🎯 ${cand.role}<br>
+                    🇷🇺 Гражданство: ${cand.citizen}<br>
+                    🎓 Образование: ${cand.education}<br>
+                    🎮 Игр: ${cand.gamesPlayed?.length || 0}<br>
+                    📅 ${cand.timestamp}
+                </div>`).join('')}
+                <button class="btn btn-outline" onclick="exportToCSV()">📥 Экспорт в CSV</button>`;
+        } else {
+            container.innerHTML = `<h3>⚙️ Управление</h3>
+                <div id="skillsAdminList"></div>
+                <button class="btn btn-outline" onclick="addNewSkill()">➕ Добавить навык</button>
+                <hr><h3>📋 База (${selectedCandidates.length})</h3>
+                ${selectedCandidates.length === 0 ? '<div class="card">Нет кандидатов</div>' :
+                selectedCandidates.map((c,i) => `<div class="card">#${i+1} ${c.name}<br>📞 ${c.phone}<br>${c.role}<br><small>${c.timestamp}</small></div>`).join('')}
+                <button class="btn btn-outline" onclick="exportToCSV()">📥 CSV</button>
+                <button class="btn btn-outline" onclick="clearAllCandidates()" style="background:#FFEBEE;">🗑️ Очистить</button>`;
+            renderSkillsForAdmin();
+        }
+    }
+
+    function exportToCSV() {
+        let csv = "ID,Имя,Email,Телефон,Трек,Гражданство,Образование,Дата,Игр\n";
+        selectedCandidates.forEach(c => { csv += `"${c.id}","${c.name}","${c.email}","${c.phone}","${c.role}","${c.citizen}","${c.education}","${c.timestamp}",${c.gamesPlayed?.length || 0}\n`; });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'x5_candidates.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function clearAllCandidates() {
+        if (confirm("Очистить базу?")) { selectedCandidates = []; saveToStorage(); renderHRDashboard(); alert("Очищено"); }
+    }
+
+    function renderSkillsForAdmin() {
+        const container = document.getElementById('skillsAdminList');
+        if (!container) return;
+        container.innerHTML = '<p><strong>Навыки:</strong></p>';
+        availableSkills.forEach(skill => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `<strong>🔢 ${skill.id}. ${skill.name}</strong><button class="btn btn-outline" style="margin-top:10px; background:#FFEBEE; color:var(--x5-red);" onclick="removeSkill(${skill.id})">Удалить</button>`;
+            container.appendChild(div);
+        });
+    }
+
+    function addNewSkill() {
+        const newName = prompt("Название навыка:");
+        if (newName) { availableSkills.push({ id: availableSkills.length+1, name: newName, gameType: "custom" }); renderSkillsForAdmin(); renderDynamicNumbers(); }
+    }
+
+    function removeSkill(skillId) {
+        if (confirm("Удалить навык?")) {
+            availableSkills = availableSkills.filter(s => s.id !== skillId);
+            availableSkills.forEach((s,i) => s.id = i+1);
+            renderSkillsForAdmin();
+            renderDynamicNumbers();
+        }
+    }
+
+    // Экспорт глобальных функций
+    window.selectRole = selectRole;
+    window.goBack = goBack;
+    window.selectVacancy = selectVacancy;
+    window.updateCheckboxStyle = updateCheckboxStyle;
+    window.submitMassQuestionnaire = submitMassQuestionnaire;
+    window.submitTechQuestionnaire = submitTechQuestionnaire;
+    window.startGame = startGame;
+    window.submitGameAnswer = submitGameAnswer;
+    window.adminLogin = adminLogin;
+    window.addNewSkill = addNewSkill;
+    window.removeSkill = removeSkill;
+    window.exportToCSV = exportToCSV;
+    window.clearAllCandidates = clearAllCandidates;
+    window.showTelegramModal = showTelegramModal;
+    window.closeTelegramModal = closeTelegramModal;
+
+    // Инициализация
+    loadFromStorage();
+    renderVacancies();
+    initCheckboxes();
+</script>
+</body>
+</html>
