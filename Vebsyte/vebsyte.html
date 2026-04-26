@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>X5 Tech | Карьера</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --x5-black: #1A1A1A;
+            --x5-red: #E31E24;
+            --x5-white: #FFFFFF;
+            --x5-text: #333333;
+            --x5-green: #2E7D32;
+            --x5-blue: #0088cc;
+            --x5-gray: #666;
+            --x5-light-gray: #F5F5F5;
+        }
+
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--x5-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--x5-white);
+            overflow-y: auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            flex: 1;
+            padding: 24px 20px 32px;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .screen.active { display: flex; flex-direction: column; }
+
+        h1 { font-size: 28px; font-weight: 800; color: var(--x5-black); margin-bottom: 4px; }
+        .x5-badge { display: inline-block; background: var(--x5-red); color: white; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+        h2 { font-size: 22px; font-weight: 700; color: var(--x5-black); margin-bottom: 16px; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .btn-primary { background: var(--x5-red); color: white; }
+        .btn-primary:active { background: #C41A1F; transform: scale(0.97); }
+        .btn-outline { background: transparent; border: 1.5px solid var(--x5-red); color: var(--x5-red); }
+        .btn-outline:active { background: rgba(227,30,36,0.05); transform: scale(0.97); }
+        .btn-gray { background: #EEEEEE; color: var(--x5-text); }
+
+        .card {
+            background: var(--x5-white);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #EEEEEE;
+            cursor: pointer;
+        }
+        .card:active { background: #F9F9F9; }
+        .card-title { font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+        .card-desc { font-size: 13px; color: var(--x5-gray); }
+
+        .question-card {
+            background: var(--x5-light-gray);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .question-text { font-size: 14px; margin-bottom: 12px; line-height: 1.4; }
+        .question-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #DDDDDD;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--x5-red); }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--x5-text); }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: var(--x5-white);
+            border: 1.5px solid #DDDDDD;
+            border-radius: 14px;
+            margin-bottom: 10px;
+        }
+        .checkbox-item.selected { border-color: var(--x5-red); background: #FFF5F5; }
+        .checkbox-item input[type="checkbox"] { width: 24px; height: 24px; margin: 0; cursor: pointer; accent-color: var(--x5-red); flex-shrink: 0; }
+        .checkbox-item span { font-size: 15px; font-weight: 500; flex: 1; }
+
+        .info-box {
+            background: #F8F8F8;
+            border-left: 4px solid var(--x5-red);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .stat-card { background: var(--x5-light-gray); border-radius: 16px; padding: 12px; text-align: center; }
+        .stat-number { font-size: 24px; font-weight: 800; color: var(--x5-red); }
+        .stat-label { font-size: 12px; color: var(--x5-gray); }
+
+        .footer-note { text-align: center; font-size: 12px; color: #AAAAAA; margin-top: auto; padding-top: 20px; }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            color: var(--x5-red);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 320px;
+            width: 85%;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .modal-icon { font-size: 56px; margin-bottom: 16px; }
+        .modal-title { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .modal-text { font-size: 15px; color: var(--x5-gray); margin-bottom: 20px; }
+        .telegram-link {
+            display: inline-block;
+            background: var(--x5-blue);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .modal-close { background: none; border: none; color: var(--x5-gray); font-size: 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <!-- Экран 1: Выбор роли -->
+    <div class="screen active" id="screen-role">
+        <div style="margin-bottom: 20px;">
+            <span class="x5-badge">X5 Tech</span>
+            <h1>Карьера в X5</h1>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">55%</div><div class="stat-label">проходят обучение</div></div>
+                <div class="stat-card"><div class="stat-number">85%</div><div class="stat-label">удалённая работа</div></div>
+            </div>
+        </div>
+        <div class="info-box">🚀 X5 Tech — IT-компания и цифровой партнёр X5 Group.</div>
+        <button class="btn btn-primary" onclick="selectRole('intern')">💻 Хочу на IT вакансию</button>
+        <button class="btn btn-outline" onclick="selectRole('hr')">👥 Хочу нанять сотрудника (HR/Админ)</button>
+        <div class="footer-note">Присоединяйся к команде X5 Tech</div>
+    </div>
+
+    <!-- Экран 2: Вход HR/Админ -->
+    <div class="screen" id="screen-hr-login">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Вход для HR / Админа</h2>
+        <select id="adminRoleSelect">
+            <option value="hr">HR-менеджер (просмотр)</option>
+            <option value="admin">Администратор (управление вопросами)</option>
+        </select>
+        <input type="password" id="adminPassword" placeholder="Код доступа">
+        <button class="btn btn-primary" onclick="adminLogin()">Войти</button>
+        <div class="info-box">🔑 Код доступа: <strong>1</strong></div>
+    </div>
+
+    <!-- Экран: АНКЕТА СТАЖЁРА (ФИО, Email, Телефон, 2 вопроса) -->
+    <div class="screen" id="screen-questionnaire">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>Анкета соискателя</h2>
+        <div class="form-group"><label class="form-label">📝 ФИО</label><input type="text" id="candidateName" placeholder="Иванов Иван"></div>
+        <div class="form-group"><label class="form-label">📧 Email</label><input type="email" id="candidateEmail" placeholder="ivan@example.com"></div>
+        <div class="form-group"><label class="form-label">📞 Телефон</label><input type="tel" id="candidatePhone" placeholder="+7 (999) 123-45-67"></div>
+
+        <div class="question">
+            <p>🇷🇺 1) Гражданство РФ?</p>
+            <div class="checkbox-item" id="citizenContainer">
+                <input type="checkbox" id="citizenCheck" onchange="updateCheckboxStyle('citizenCheck', 'citizenContainer')">
+                <span>Да, гражданство РФ</span>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>🎓 2) Образование?</p>
+            <div class="checkbox-item" id="educationContainer">
+                <input type="checkbox" id="educationCheck" onchange="updateCheckboxStyle('educationCheck', 'educationContainer')">
+                <span>Среднее / Среднее специальное / Высшее</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitQuestionnaire()">Отправить → Перейти в бот</button>
+    </div>
+
+    <!-- Модальное окно с Telegram-ботом -->
+    <div id="telegramModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon">🤖</div>
+            <div class="modal-title">Переходите в бота!</div>
+            <div class="modal-text">Ваши данные сохранены. Нажмите на кнопку ниже, чтобы продолжить.</div>
+            <a href="http://t.me/x5_work_helper_bot" class="telegram-link" target="_blank">📱 Перейти в Telegram-бот</a>
+            <button class="modal-close" onclick="closeTelegramModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Панель HR/Админа -->
+    <div class="screen" id="screen-hr-dashboard">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>📋 Панель управления</h2>
+        <div id="hrPanelContent"></div>
+    </div>
+</div>
+
+<script>
+    // ============ ДАННЫЕ ============
+    let currentRole = null;
+    let adminMode = null;
+    let selectedCandidates = [];
+
+    // IT-вакансии и их вопросы (админ может редактировать для будущей интеграции с ботом)
+    let vacancies = {
+        backend: {
+            name: "Backend-разработчик",
+            icon: "⚙️",
+            description: "Разработка серверной части, API, базы данных",
+            questions: [
+                "Расскажите о вашем опыте работы с базами данных (SQL/NoSQL).",
+                "Какой язык программирования для бэкенда вы предпочитаете и почему?",
+                "Что такое REST API? Объясните простыми словами.",
+                "Был ли у вас опыт написания тестов? Расскажите.",
+                "Как вы обеспечиваете безопасность API?"
+            ]
+        },
+        frontend: {
+            name: "Frontend-разработчик",
+            icon: "🎨",
+            description: "Разработка интерфейсов, React/Vue, верстка",
+            questions: [
+                "Расскажите о вашем опыте работы с React или Vue.",
+                "Что такое Virtual DOM и зачем он нужен?",
+                "Как вы делаете адаптивную верстку?",
+                "Как вы оптимизируете скорость загрузки страницы?",
+                "Работали ли вы с TypeScript? Расскажите."
+            ]
+        },
+        analyst: {
+            name: "Аналитик данных",
+            icon: "📊",
+            description: "Анализ данных, SQL, визуализация, метрики",
+            questions: [
+                "Расскажите о вашем опыте работы с SQL.",
+                "Какие инструменты для визуализации данных вы используете?",
+                "Опишите процесс анализа данных от начала до конца.",
+                "Как вы проверяете гипотезы с помощью данных?",
+                "Работали ли вы с Python (pandas, numpy)?"
+            ]
+        }
+    };
+
+    // Загрузка/сохранение
+    function loadFromStorage() {
+        const savedCandidates = localStorage.getItem('x5_candidates');
+        if (savedCandidates) { try { selectedCandidates = JSON.parse(savedCandidates); } catch(e) {} }
+        const savedVacancies = localStorage.getItem('x5_vacancies_questions');
+        if (savedVacancies) {
+            try {
+                const loaded = JSON.parse(savedVacancies);
+                if (loaded.backend) vacancies.backend.questions = loaded.backend.questions;
+                if (loaded.frontend) vacancies.frontend.questions = loaded.frontend.questions;
+                if (loaded.analyst) vacancies.analyst.questions = loaded.analyst.questions;
+            } catch(e) {}
+        }
+    }
+
+    function saveToStorage() {
+        localStorage.setItem('x5_candidates', JSON.stringify(selectedCandidates));
+        const questionsToSave = {
+            backend: { questions: vacancies.backend.questions },
+            frontend: { questions: vacancies.frontend.questions },
+            analyst: { questions: vacancies.analyst.questions }
+        };
+        localStorage.setItem('x5_vacancies_questions', JSON.stringify(questionsToSave));
+    }
+
+    function updateCheckboxStyle(checkboxId, containerId) {
+        const checkbox = document.getElementById(checkboxId);
+        const container = document.getElementById(containerId);
+        if (checkbox.checked) {
+            container.classList.add('selected');
+        } else {
+            container.classList.remove('selected');
+        }
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function goBack() {
+        if (currentRole === 'intern') {
+            if (document.getElementById('screen-questionnaire').classList.contains('active')) {
+                showScreen('screen-role'); currentRole = null;
+            } else {
+                showScreen('screen-role'); currentRole = null;
+            }
+        } else if (currentRole === 'hr') {
+            if (document.getElementById('screen-hr-dashboard').classList.contains('active')) {
+                showScreen('screen-hr-login');
+            } else { showScreen('screen-role'); currentRole = null; }
+        } else { showScreen('screen-role'); currentRole = null; }
+    }
+
+    function selectRole(role) {
+        currentRole = role;
+        if (role === 'intern') {
+            // Очищаем форму
+            document.getElementById('candidateName').value = '';
+            document.getElementById('candidateEmail').value = '';
+            document.getElementById('candidatePhone').value = '';
+            document.getElementById('citizenCheck').checked = false;
+            document.getElementById('educationCheck').checked = false;
+            updateCheckboxStyle('citizenCheck', 'citizenContainer');
+            updateCheckboxStyle('educationCheck', 'educationContainer');
+            showScreen('screen-questionnaire');
+        } else if (role === 'hr') {
+            showScreen('screen-hr-login');
+        }
+    }
+
+    function submitQuestionnaire() {
+        const name = document.getElementById('candidateName').value.trim();
+        const email = document.getElementById('candidateEmail').value.trim();
+        const phone = document.getElementById('candidatePhone').value.trim();
+        const citizen = document.getElementById('citizenCheck').checked;
+        const education = document.getElementById('educationCheck').checked;
+
+        if (!name || !email || !phone) {
+            alert("❌ Заполните все поля!");
+            return;
+        }
+
+        // Сохраняем данные стажёра
+        const candidateInfo = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            citizen: citizen ? "Да" : "Нет",
+            education: education ? "Да" : "Нет",
+            timestamp: new Date().toLocaleString()
+        };
+
+        selectedCandidates.push(candidateInfo);
+        saveToStorage();
+
+        // Показываем модальное окно с Telegram-ботом
+        showTelegramModal();
+    }
+
+    function showTelegramModal() {
+        const modal = document.getElementById('telegramModal');
+        modal.classList.add('active');
+    }
+
+    function closeTelegramModal() {
+        const modal = document.getElementById('telegramModal');
+        modal.classList.remove('active');
+        showScreen('screen-role');
+        currentRole = null;
+    }
+
+    // ============ HR/АДМИН ПАНЕЛЬ ============
+    function adminLogin() {
+        const pwd = document.getElementById('adminPassword').value;
+        if (pwd === "1") {
+            adminMode = document.getElementById('adminRoleSelect').value;
+            renderHRDashboard();
+            showScreen('screen-hr-dashboard');
+        } else { alert("❌ Неверный код. Код: 1"); }
+    }
+
+    function renderHRDashboard() {
+        const container = document.getElementById('hrPanelContent');
+        loadFromStorage();
+
+        if (adminMode === 'hr') {
+            // HR только просматривает кандидатов
+            container.innerHTML = `
+                <h3>👥 Кандидаты (${selectedCandidates.length})</h3>
+                ${selectedCandidates.length === 0 ? '<div class="card">Нет кандидатов</div>' :
+                selectedCandidates.map((cand, idx) => `
+                    <div class="card" style="cursor: pointer;" onclick="viewCandidate(${cand.id})">
+                        <strong>${idx+1}. ${cand.name}</strong><br>
+                        📧 ${cand.email}<br>
+                        📞 ${cand.phone}<br>
+                        🇷🇺 Гражданство: ${cand.citizen || 'Нет'}<br>
+                        🎓 Образование: ${cand.education || 'Нет'}<br>
+                        📅 ${cand.timestamp}
+                    </div>
+                `).join('')}
+                <button class="btn btn-outline" onclick="exportToCSV()">📥 Экспорт в CSV</button>
+            `;
+        } else if (adminMode === 'admin') {
+            // Админ управляет вопросами для IT-вакансий
+            container.innerHTML = `
+                <h3>⚙️ Управление вопросами для IT-вакансий</h3>
+                <div class="info-box">Эти вопросы будут использоваться в Telegram-боте для проверки навыков кандидатов.</div>
+                <div id="adminVacanciesPanel"></div>
+                <hr>
+                <h3>📋 Кандидаты (${selectedCandidates.length})</h3>
+                ${selectedCandidates.length === 0 ? '<div class="card">Нет кандидатов</div>' :
+                selectedCandidates.map((c, i) => `<div class="card">#${i+1} ${c.name}<br>📞 ${c.phone}<br><small>${c.timestamp}</small></div>`).join('')}
+                <button class="btn btn-outline" onclick="exportToCSV()">📥 CSV</button>
+                <button class="btn btn-outline" onclick="clearAllCandidates()" style="background:#FFEBEE;">🗑️ Очистить</button>
+            `;
+            renderAdminVacanciesPanel();
+        }
+    }
+
+    function renderAdminVacanciesPanel() {
+        const container = document.getElementById('adminVacanciesPanel');
+        container.innerHTML = '';
+
+        for (const [key, vac] of Object.entries(vacancies)) {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.style.cursor = 'default';
+            div.innerHTML = `
+                <div class="card-title">${vac.icon} ${vac.name}</div>
+                <div style="margin: 12px 0;">
+                    ${vac.questions.map((q, idx) => `
+                        <div class="question-card">
+                            <div class="question-text"><strong>${idx+1}.</strong> ${q}</div>
+                            <div class="question-actions">
+                                <button class="btn btn-gray" style="padding: 6px 12px; width: auto;" onclick="editQuestion('${key}', ${idx})">✏️ Редактировать</button>
+                                <button class="btn btn-gray" style="padding: 6px 12px; width: auto; background:#FFEBEE;" onclick="deleteQuestion('${key}', ${idx})">🗑️ Удалить</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline" style="flex:1; padding: 10px;" onclick="addQuestion('${key}')">➕ Добавить вопрос</button>
+                    <button class="btn btn-outline" style="flex:1; padding: 10px;" onclick="resetQuestions('${key}')">🔄 Сбросить</button>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+    }
+
+    window.editQuestion = function(vacKey, qIndex) {
+        const newText = prompt("Редактировать вопрос:", vacancies[vacKey].questions[qIndex]);
+        if (newText && newText.trim()) {
+            vacancies[vacKey].questions[qIndex] = newText.trim();
+            saveToStorage();
+            renderAdminVacanciesPanel();
+        }
+    };
+
+    window.deleteQuestion = function(vacKey, qIndex) {
+        if (confirm("Удалить вопрос?")) {
+            vacancies[vacKey].questions.splice(qIndex, 1);
+            saveToStorage();
+            renderAdminVacanciesPanel();
+        }
+    };
+
+    window.addQuestion = function(vacKey) {
+        const newQ = prompt("Введите новый вопрос для проверки навыков:");
+        if (newQ && newQ.trim()) {
+            vacancies[vacKey].questions.push(newQ.trim());
+            saveToStorage();
+            renderAdminVacanciesPanel();
+        }
+    };
+
+    window.resetQuestions = function(vacKey) {
+        if (confirm("Сбросить вопросы к стандартным?")) {
+            const defaults = {
+                backend: [
+                    "Расскажите о вашем опыте работы с базами данных (SQL/NoSQL).",
+                    "Какой язык программирования для бэкенда вы предпочитаете и почему?",
+                    "Что такое REST API? Объясните простыми словами.",
+                    "Был ли у вас опыт написания тестов? Расскажите.",
+                    "Как вы обеспечиваете безопасность API?"
+                ],
+                frontend: [
+                    "Расскажите о вашем опыте работы с React или Vue.",
+                    "Что такое Virtual DOM и зачем он нужен?",
+                    "Как вы делаете адаптивную верстку?",
+                    "Как вы оптимизируете скорость загрузки страницы?",
+                    "Работали ли вы с TypeScript? Расскажите."
+                ],
+                analyst: [
+                    "Расскажите о вашем опыте работы с SQL.",
+                    "Какие инструменты для визуализации данных вы используете?",
+                    "Опишите процесс анализа данных от начала до конца.",
+                    "Как вы проверяете гипотезы с помощью данных?",
+                    "Работали ли вы с Python (pandas, numpy)?"
+                ]
+            };
+            vacancies[vacKey].questions = [...defaults[vacKey]];
+            saveToStorage();
+            renderAdminVacanciesPanel();
+        }
+    };
+
+    window.viewCandidate = function(candId) {
+        const cand = selectedCandidates.find(c => c.id === candId);
+        if (!cand) return;
+
+        const modalDiv = document.createElement('div');
+        modalDiv.style.position = 'fixed';
+        modalDiv.style.top = '0';
+        modalDiv.style.left = '0';
+        modalDiv.style.right = '0';
+        modalDiv.style.bottom = '0';
+        modalDiv.style.backgroundColor = 'rgba(0,0,0,0.8)';
+        modalDiv.style.zIndex = '2000';
+        modalDiv.style.display = 'flex';
+        modalDiv.style.alignItems = 'center';
+        modalDiv.style.justifyContent = 'center';
+        modalDiv.style.padding = '20px';
+        modalDiv.innerHTML = `
+            <div style="background: white; border-radius: 28px; max-width: 500px; width: 100%; max-height: 80%; overflow-y: auto; padding: 24px;">
+                <h3>${cand.name}</h3>
+                <div class="info-box">
+                    📧 ${cand.email}<br>
+                    📞 ${cand.phone}<br>
+                    🇷🇺 Гражданство: ${cand.citizen || 'Нет'}<br>
+                    🎓 Образование: ${cand.education || 'Нет'}<br>
+                    📅 ${cand.timestamp}
+                </div>
+                <button class="btn btn-primary" onclick="this.closest('div').parentElement.remove()">Закрыть</button>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+    };
+
+    function exportToCSV() {
+        let csv = "ID,Имя,Email,Телефон,Гражданство,Образование,Дата\n";
+        selectedCandidates.forEach(c => {
+            csv += `"${c.id}","${c.name}","${c.email}","${c.phone}","${c.citizen || 'Нет'}","${c.education || 'Нет'}","${c.timestamp}"\n`;
+        });
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'x5_candidates.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function clearAllCandidates() {
+        if (confirm("Очистить всех кандидатов?")) {
+            selectedCandidates = [];
+            saveToStorage();
+            renderHRDashboard();
+            alert("База кандидатов очищена");
+        }
+    }
+
+    // Глобальные функции
+    window.selectRole = selectRole;
+    window.goBack = goBack;
+    window.updateCheckboxStyle = updateCheckboxStyle;
+    window.submitQuestionnaire = submitQuestionnaire;
+    window.adminLogin = adminLogin;
+    window.exportToCSV = exportToCSV;
+    window.clearAllCandidates = clearAllCandidates;
+    window.closeTelegramModal = closeTelegramModal;
+    window.viewCandidate = viewCandidate;
+    window.editQuestion = editQuestion;
+    window.deleteQuestion = deleteQuestion;
+    window.addQuestion = addQuestion;
+    window.resetQuestions = resetQuestions;
+
+    // Инициализация
+    loadFromStorage();
+</script>
+</body>
+</html>

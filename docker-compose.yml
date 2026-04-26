@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Telegram бот
+  bot:
+    build: ./backend
+    container_name: x5-telegram-backend
+    env_file:
+      - ./backend/.env
+    restart: always
+    networks:
+      - x5-network
+
+  # Сайт (фронтенд)
+  frontend:
+    build: ./frontend
+    container_name: x5-website
+    ports:
+      - "8080:80"
+    restart: always
+    networks:
+      - x5-network
+    depends_on:
+      - backend
+
+networks:
+  x5-network:
+    driver: bridge
