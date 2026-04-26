@@ -140,7 +140,6 @@
             border: 1px solid #EEEEEE;
         }
 
-        /* Стили для чекбоксов - клик ТОЛЬКО на квадратик */
         .question {
             margin-bottom: 20px;
         }
@@ -169,7 +168,6 @@
             background: #FFF5F5;
         }
 
-        /* Квадратик чекбокса - увеличенный для удобного нажатия пальцем */
         .checkbox-item input[type="checkbox"] {
             width: 24px;
             height: 24px;
@@ -184,10 +182,6 @@
             font-weight: 500;
             color: var(--x5-text);
             flex: 1;
-        }
-
-        /* Текст рядом с чекбоксом не кликабельный */
-        .checkbox-item span {
             cursor: default;
             user-select: none;
         }
@@ -277,11 +271,6 @@
             margin-bottom: 20px;
         }
 
-        .success-box {
-            background: #E8F5E9;
-            border-left: 4px solid var(--x5-green);
-        }
-
         hr {
             margin: 20px 0;
             border: none;
@@ -334,7 +323,6 @@
             margin-bottom: 6px;
         }
 
-        /* Модальное окно со ссылкой на бота */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -424,7 +412,10 @@
             </div>
         </div>
         <div class="info-box">🚀 X5 Tech — IT-компания и цифровой партнёр X5 Group.</div>
-        <button class="btn btn-primary" onclick="selectRole('intern')">📱 Хочу на стажировку / вакансию</button>
+
+        <!-- ИЗМЕНЁННАЯ ФРАЗА НА ПЛАШКЕ -->
+        <button class="btn btn-primary" onclick="selectRole('intern')">💻 Хочу на IT вакансию</button>
+
         <button class="btn btn-outline" onclick="selectRole('hr')">👥 Хочу нанять сотрудника (HR/Админ)</button>
         <div class="footer-note">Присоединяйся к команде X5 Tech</div>
     </div>
@@ -442,7 +433,7 @@
         <div class="info-box" style="margin-top:16px;">🔑 Код доступа: <strong>1</strong></div>
     </div>
 
-    <!-- ЭКРАН ДЛЯ СОИСКАТЕЛЯ: ВЫБОР ВАКАНСИИ -->
+    <!-- ЭКРАН ДЛЯ СОИСКАТЕЛЯ: ВЫБОР ТРЕКА -->
     <div class="screen" id="screen-vacancy">
         <button class="back-btn" onclick="goBack()">← Назад</button>
         <h2>Выберите трек</h2>
@@ -545,11 +536,9 @@
         { id: 3, name: "Стажировки / Проекты", gameType: "projects" }
     ];
 
-    // ============ ФУНКЦИЯ ДЛЯ СТИЛИЗАЦИИ ЧЕКБОКСОВ (только при клике на квадратик) ============
     function updateCheckboxStyle(checkboxId, containerId) {
         const checkbox = document.getElementById(checkboxId);
         const container = document.getElementById(containerId);
-
         if (checkbox.checked) {
             container.classList.add('selected');
         } else {
@@ -557,7 +546,6 @@
         }
     }
 
-    // Инициализация стилей чекбоксов при загрузке
     function initCheckboxes() {
         const checkboxes = [
             { checkbox: 'citizenMass', container: 'citizenMassContainer' },
@@ -565,7 +553,6 @@
             { checkbox: 'citizenTech', container: 'citizenTechContainer' },
             { checkbox: 'techEduCheck', container: 'techEduContainer' }
         ];
-
         checkboxes.forEach(item => {
             const cb = document.getElementById(item.checkbox);
             if (cb) {
@@ -573,8 +560,6 @@
             }
         });
     }
-
-    // ============ ОСТАЛЬНЫЕ ФУНКЦИИ ============
 
     function loadFromStorage() {
         const saved = localStorage.getItem('x5_candidates');
@@ -627,7 +612,6 @@
         else if (type === 'tech') showScreen('screen-questionnaire-tech');
     }
 
-    // ПОКАЗ МОДАЛЬНОГО ОКНА С ТЕЛЕГРАМ-БОТОМ
     function showTelegramModal() {
         const modal = document.getElementById('telegramModal');
         modal.classList.add('active');
@@ -664,9 +648,7 @@
 
         selectedCandidates.push(candidateInfo);
         saveToStorage();
-
         sessionStorage.setItem('currentCandidate', JSON.stringify(candidateInfo));
-
         showTelegramModal();
     }
 
@@ -694,9 +676,7 @@
 
         selectedCandidates.push(candidateInfo);
         saveToStorage();
-
         sessionStorage.setItem('currentCandidate', JSON.stringify(candidateInfo));
-
         showTelegramModal();
     }
 
@@ -853,7 +833,6 @@
         }
     }
 
-    // Экспорт глобальных функций
     window.selectRole = selectRole;
     window.goBack = goBack;
     window.selectVacancy = selectVacancy;
@@ -870,7 +849,6 @@
     window.showTelegramModal = showTelegramModal;
     window.closeTelegramModal = closeTelegramModal;
 
-    // Инициализация
     loadFromStorage();
     renderVacancies();
     initCheckboxes();
